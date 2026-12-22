@@ -1,41 +1,61 @@
 # ColorCloud OS
 
-**Cloud-first Android companion app** — package: `com.colorcloud.os`
+**Cloud-first Android client**  
+Package: `com.colorcloud.os`  
+Repository: https://github.com/zyvexzen1/ColorCloudOs
 
-ColorCloud OS is being designed as one Android app for managing hosted Android/Cloud Phone sessions. It does not embed a local virtual Android engine.
+ColorCloud OS is designed as a single Android application for managing hosted Android / Cloud Phone sessions. The product direction is cloud-only; it does not bundle a local Android virtual machine.
 
-## Product roles
+## Roles
 
-- **Free:** account dashboard and free service information; no Cloud Phone session access.
-- **Reseller:** limited customer/session management and Cloud Phone access granted by the backend.
-- **Admin:** full service administration, role management, server and operational controls.
+- **Free:** dashboard and free account features; no Cloud Phone session access.
+- **Reseller:** limited customer and session management granted by backend permissions.
+- **Admin:** operational controls and role management, after server-side verification.
 
-Role changes must be authorized and enforced by the backend. The Android client must never be the authority for assigning roles or granting paid access.
+The Android client is never the authority for role assignment. Every protected operation must be checked by the backend.
 
-## Current Android app status
+## Android client screens
 
-The current app contains an early dark dashboard prototype. It intentionally shows Cloud Phone as unavailable until a real backend and server are configured.
+The current source includes navigable screens for:
+- Cloud Phone
+- Account and license
+- Device Manager
+- File Manager
+- Backup and Recovery
+- Network Center
+- Multi-Instance
+- Plugin Center
+- Developer Center
+- Admin Control
+- Settings
 
-Not yet implemented:
-- Sign-in and secure session handling
-- Server-side role and license verification
-- Android Cloud Phone host/VM provisioning
-- Remote display streaming and input forwarding
-- File transfer, backup, recovery and multi-instance APIs
-- Admin and reseller operational screens
+These are client-side UI foundations. Buttons for server-dependent operations remain disabled until their APIs and infrastructure exist.
 
-## Required cloud infrastructure
+## Not yet connected
 
-A separate service is required to run Android instances. A database or Supabase project alone does not run Android VMs. The production system needs:
-1. An Android-capable virtualization host or managed Cloud Phone provider.
-2. An authenticated backend API for users, roles, subscriptions and session lifecycle.
-3. Secure remote display/input transport.
-4. Object storage for permitted backups and user files.
-5. Monitoring, quotas, audit logs and abuse prevention.
+- Authentication and secure token lifecycle
+- Backend role, license, quota, and permission enforcement
+- Android VM provisioning and lifecycle management
+- Remote display streaming and touch/input forwarding
+- File transfer and object storage
+- Backup snapshots and restore
+- Network diagnostics from real sessions
+- Multi-instance scheduling
+- Plugin signing and distribution
+- Admin/reseller operational APIs
 
-## Suggested backend contract
+## Required infrastructure
 
-The Android client should eventually call authenticated HTTPS endpoints such as:
+A database by itself does not run Android virtual devices. A production deployment needs:
+1. Android-capable virtualization hosts or a managed Cloud Phone provider.
+2. An authenticated HTTPS backend for users, roles, subscriptions, quotas, and session lifecycle.
+3. Secure remote display and input transport.
+4. Object storage for user files and backup snapshots.
+5. Monitoring, audit logs, resource quotas, and abuse prevention.
+
+## Proposed API contract
+
+These are design routes only; no live server is configured:
 - `POST /v1/auth/session`
 - `GET /v1/me`
 - `GET /v1/cloud/instances`
@@ -43,9 +63,9 @@ The Android client should eventually call authenticated HTTPS endpoints such as:
 - `POST /v1/cloud/instances/{id}/start`
 - `POST /v1/cloud/instances/{id}/stop`
 - `GET /v1/cloud/instances/{id}/connection`
-
-These are proposed API routes, not live endpoints. The backend must verify every request and enforce role permissions.
+- `GET /v1/admin/users`
+- `PATCH /v1/admin/users/{id}/role`
 
 ## Build
 
-The GitHub Actions workflow builds a debug APK with Gradle. A successful workflow run is required before distributing an APK. Debug APKs are for testing, not production release.
+GitHub Actions is configured to build a debug APK using Gradle and upload it as the `ColorCloudOS-debug` artifact. A successful workflow run is required before sharing an APK. Debug builds are for testing, not production distribution.
